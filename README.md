@@ -60,7 +60,9 @@ Prazan upit prikazuje nedavno otvarane i izmijenjene datoteke.
 
 ## Linux
 
-Treba distribucija s glibc 2.38 ili novijim, x86_64: Ubuntu 24.04+, Debian 13, Fedora 39+ i slične. Na Ubuntu 22.04, Debianu 12 i RHEL 9 program se neće pokrenuti.
+Treba 64-bitni (x86_64) Linux s glibc 2.35 ili novijim: **Ubuntu 22.04+**, Debian 12+, Fedora 36+, Linux Mint 21+, RHEL/Rocky 10.
+
+Ako se na X11 pojavi greška o „xcb” dodatku, instaliraj: `sudo apt install libxkbcommon-x11-0 libxcb-icccm4 libxcb-keysyms1 libxcb-render-util0 libxcb-image0`
 
 ```bash
 mkdir -p ~/.local/bin
