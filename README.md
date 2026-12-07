@@ -4,7 +4,10 @@ Brza pretraga datoteka za Windows, u stilu Spotlighta.
 
 ## Preuzimanje
 
-**[⬇ Preuzmi BrzaPretraga.exe](../../releases/latest/download/BrzaPretraga.exe)**
+- **Windows:** [⬇ BrzaPretraga.exe](../../releases/latest/download/BrzaPretraga.exe)
+- **Linux:** [⬇ BrzaPretraga-linux-x86_64](../../releases/latest/download/BrzaPretraga-linux-x86_64) (upute su [niže](#linux))
+
+### Windows
 
 Exe se ne instalira i ne treba administratorska prava. Potreban je .NET Framework 4.8, koji Windows 10 i 11 već imaju.
 
@@ -54,6 +57,26 @@ Prazan upit prikazuje nedavno otvarane i izmijenjene datoteke.
 1. Odznači **Pokreni s Windowsima**.
 2. Desni klik na ikonu kraj sata → **Izlaz**.
 3. Obriši exe i mapu `%LOCALAPPDATA%\BrzaPretraga`.
+
+## Linux
+
+Treba distribucija s glibc 2.38 ili novijim, x86_64: Ubuntu 24.04+, Debian 13, Fedora 39+ i slične. Na Ubuntu 22.04, Debianu 12 i RHEL 9 program se neće pokrenuti.
+
+```bash
+mkdir -p ~/.local/bin
+mv ~/Downloads/BrzaPretraga-linux-x86_64 ~/.local/bin/
+chmod +x ~/.local/bin/BrzaPretraga-linux-x86_64
+~/.local/bin/BrzaPretraga-linux-x86_64
+```
+
+- Pri prvom pokretanju program se doda u automatsko pokretanje pri prijavi. To se mijenja kvačicom **Pokreni pri prijavi**.
+- **Prečac Ctrl+Space** se na GNOME-u (Ubuntu) postavi sam. Na KDE-u, XFCE-u i ostalima jednom ga veži u *Postavke → Tipkovnica → Prečaci* na naredbu:
+  `~/.local/bin/BrzaPretraga-linux-x86_64 --prikazi`
+- Ista naredba prikazuje i skriva prozor, pa radi i bez prečaca.
+- Indeksiraju se lokalni diskovi i mrežni mountovi (NFS, SMB/CIFS, SSHFS). Kućni direktorij se prati uživo.
+- Izuzimanja i dodatne mape postavljaju se u `~/.config/BrzaPretraga/postavke.json` (`"izuzeto"`, `"dodatno"`).
+- Podaci se spremaju u `~/.cache/BrzaPretraga`.
+- Razlike od Windows verzije: **Otvori s…** prikazuje popis programa koji podržavaju tu vrstu datoteke, dodano je **Otvori terminal ovdje**, a **Svojstva** nema.
 
 ## Antivirus
 
